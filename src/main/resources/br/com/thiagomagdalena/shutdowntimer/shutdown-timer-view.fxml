@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane fx:id="rootPane" prefHeight="250.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.thiagomagdalena.shutdowntimer.ShutdownTimerController">
+    <children>
+        <VBox fx:id="configVBox" alignment="CENTER" spacing="20.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label text="Agendador de Ações" textFill="#e7e5e5">
+                <font>
+                    <Font name="Arial Bold" size="18.0" />
+                </font>
+            </Label>
+            <Label text="1. Escolha a ação:" />
+            <ComboBox fx:id="actionComboBox" promptText="Selecione..." />
+            <Label text="2. Defina o tempo (em minutos):" />
+            <Spinner fx:id="timeSpinner" editable="true" prefWidth="100" />
+            <Button fx:id="scheduleButton" onAction="#onScheduleButtonClick" text="Agendar" />
+            <Label fx:id="statusLabel" textFill="#e7e5e5" />
+        </VBox>
+
+        <VBox fx:id="timerVBox" alignment="CENTER" spacing="20.0" visible="false">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label fx:id="actionStatusLabel" text="Ação agendada!">
+                <font>
+                    <Font name="System Bold" size="18.0" />
+                </font>
+            </Label>
+            <Label text="Tempo restante:">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+            <Label fx:id="timerLabel" text="00:00">
+                <font>
+                    <Font name="Consolas Bold" size="36.0" />
+                </font>
+            </Label>
+            <Button fx:id="cancelButton" onAction="#onCancelButtonClick" text="Cancelar Agendamento" />
+        </VBox>
+    </children>
+</StackPane>
